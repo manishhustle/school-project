@@ -1,4 +1,6 @@
-import { IMAGES, OVERLAPPING_CARDS, SCHOOL_INFO, type OverlappingCardItem } from '../data/schoolData';
+import { useLanguage } from '../context/LanguageContext';
+import { IMAGES, type OverlappingCardItem } from '../data/schoolData';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { ResilientImage } from './ResilientImage';
 import { WhatsAppIcon } from './WhatsAppButton';
 
@@ -9,10 +11,12 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onInquireClick, onVisitClick, onSelectCard }: HeroSectionProps) {
+  const { t } = useLanguage();
+
   return (
     <section id="top" className="bg-white pb-10">
       {/* KICS-Style Full-Bleed Centered Hero */}
-      <div className="relative pt-24 pb-44 sm:pt-28 sm:pb-52 flex items-center justify-center overflow-hidden bg-[#222177]">
+      <div className="relative pt-14 pb-44 sm:pt-16 sm:pb-52 flex items-center justify-center overflow-hidden bg-[#222177]">
         <ResilientImage
           src={IMAGES.heroCampus}
           alt="Pupils in navy and white uniforms walking together across the sunlit courtyard of Centre Scolaire Georges Defour in Nyamirambo, Kigali"
@@ -20,15 +24,17 @@ export function HeroSection({ onInquireClick, onVisitClick, onSelectCard }: Hero
           fallbackTitle="Centre Scolaire Georges Defour"
         />
 
-        {/* KICS #222177 color overlay (slightly richer for AA text contrast) */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#222177]/60"
-        />
+        {/* KICS #222177 color overlay */}
+        <div aria-hidden="true" className="absolute inset-0 bg-[#222177]/60" />
 
-        <div className="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-6 text-center">
+        <div className="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-6 text-center w-full">
+          {/* Language Switcher cleanly placed in Hero toolbar */}
+          <div className="flex justify-center mb-8">
+            <LanguageSwitcher variant="hero" />
+          </div>
+
           <p className="text-xs sm:text-sm font-semibold text-[#F7985F] tracking-wide mb-3">
-            {SCHOOL_INFO.diocese} · {SCHOOL_INFO.owner} · Nyamirambo, Kigali
+            {t.hero.kicker}
           </p>
 
           <h1
@@ -39,17 +45,17 @@ export function HeroSection({ onInquireClick, onVisitClick, onSelectCard }: Hero
               textWrap: 'balance',
             }}
           >
-            Welcome to Centre Scolaire Georges Defour
+            {t.hero.title}
           </h1>
 
-          {/* Signature KICS Dual Rounded Pill Action Buttons (#2221778C -> #F36F20 hover) */}
+          {/* Signature KICS Dual Rounded Pill Action Buttons + WhatsApp */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <button
               type="button"
               onClick={onInquireClick}
               className="px-8 py-3.5 text-lg sm:text-xl font-extrabold text-white bg-[#222177]/75 hover:bg-[#F36F20] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Inquire
+              {t.hero.inquireBtn}
             </button>
 
             <button
@@ -57,26 +63,26 @@ export function HeroSection({ onInquireClick, onVisitClick, onSelectCard }: Hero
               onClick={onVisitClick}
               className="px-8 py-3.5 text-lg sm:text-xl font-extrabold text-white bg-[#222177]/75 hover:bg-[#F36F20] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Visit The School
+              {t.hero.visitBtn}
             </button>
 
             <a
-              href={SCHOOL_INFO.whatsappHref}
+              href={t.whatsappGreetingUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-lg sm:text-xl font-extrabold text-white bg-[#15803D]/90 hover:bg-[#166534] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <WhatsAppIcon className="w-5 h-5 shrink-0" />
-              <span>WhatsApp</span>
+              <span>{t.hero.whatsappBtn}</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Signature KICS Overlapping 4-Card Strip (margin-top: -115px) */}
+      {/* Signature KICS Overlapping 4-Card Strip */}
       <div className="relative z-20 max-w-[1140px] mx-auto px-4 sm:px-6 -mt-28">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white shadow-[0_10px_25px_rgba(0,0,0,0.08)] border border-[#f5f5f5]">
-          {OVERLAPPING_CARDS.map((card) => (
+          {t.hero.cards.map((card) => (
             <div
               key={card.id}
               className="group p-8 sm:p-9 border-b sm:border-b-0 sm:border-r last:border-b-0 last:border-r-0 border-[#f0f0f0] flex flex-col justify-between bg-white"
@@ -95,7 +101,7 @@ export function HeroSection({ onInquireClick, onVisitClick, onSelectCard }: Hero
                   onClick={() => onSelectCard(card)}
                   className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold tracking-wide text-[#273171] border border-[#273171] group-hover:bg-[#273171] group-hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
                 >
-                  Read More
+                  {t.hero.readMoreBtn}
                 </button>
               </div>
             </div>

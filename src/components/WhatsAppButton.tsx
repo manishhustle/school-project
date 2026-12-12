@@ -1,4 +1,4 @@
-import { SCHOOL_INFO } from '../data/schoolData';
+import { useLanguage } from '../context/LanguageContext';
 
 export function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -14,16 +14,18 @@ export function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) 
 }
 
 export function FloatingWhatsAppButton() {
+  const { t } = useLanguage();
+
   return (
     <a
-      href={SCHOOL_INFO.whatsappHref}
+      href={t.whatsappGreetingUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Centre Scolaire Georges Defour on WhatsApp"
       className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold shadow-lg transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]"
     >
       <WhatsAppIcon className="w-5 h-5 shrink-0" />
-      <span>WhatsApp</span>
+      <span>{t.floatingWhatsappLabel}</span>
     </a>
   );
 }

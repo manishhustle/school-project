@@ -14,9 +14,10 @@ import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { FloatingWhatsAppButton } from './components/WhatsAppButton';
 import { WhoWeAreSection } from './components/WhoWeAreSection';
+import { LanguageProvider } from './context/LanguageContext';
 import type { DivisionTab, OverlappingCardItem } from './data/schoolData';
 
-export default function App() {
+function SchoolAppContent() {
   const [activeDivisionTab, setActiveDivisionTab] =
     useState<DivisionTab['id']>('maternelle');
   const [preselectedDivision, setPreselectedDivision] = useState('');
@@ -59,7 +60,7 @@ export default function App() {
       <main className="flex-1">
         <HeroSection
           onInquireClick={() => scrollToAdmissions()}
-          onVisitClick={() => scrollToAdmissions('Campus Walking Tour')}
+          onVisitClick={() => scrollToAdmissions('tour')}
           onSelectCard={handleSelectOverlappingCard}
         />
         <WhoWeAreSection />
@@ -79,5 +80,13 @@ export default function App() {
       <Footer />
       <FloatingWhatsAppButton />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <SchoolAppContent />
+    </LanguageProvider>
   );
 }

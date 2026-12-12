@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import type { DivisionTab } from '../data/schoolData';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface NavbarProps {
   onInquireClick: () => void;
@@ -8,6 +10,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ onInquireClick, onSelectDivision }: NavbarProps) {
+  const { t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<'schools' | 'admissions' | null>(null);
 
@@ -37,19 +40,19 @@ export function Navbar({ onInquireClick, onSelectDivision }: NavbarProps) {
           Centre Scolaire Georges Defour
         </a>
 
-        {/* Zone 2: 5 concise single-line nav links matching kicsrw.org */}
+        {/* Zone 2: 5 concise single-line nav links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#222177]"
+          className="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#222177]"
         >
           <a
             href="#who-we-are"
             className="whitespace-nowrap shrink-0 py-1 hover:text-[#F36F20] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F36F20]"
           >
-            Who We Are
+            {t.nav.whoWeAre}
           </a>
 
-          {/* Schools Dropdown (Maternelle, Primary, Xaveri) */}
+          {/* Schools Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setOpenDropdown('schools')}
@@ -63,39 +66,39 @@ export function Navbar({ onInquireClick, onSelectDivision }: NavbarProps) {
               }
               className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 hover:text-[#F36F20] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F36F20]"
             >
-              <span>Schools</span>
+              <span>{t.nav.schools}</span>
               <ChevronDown className="w-3.5 h-3.5" />
             </button>
             {openDropdown === 'schools' && (
-              <div className="absolute left-0 top-full pt-2 w-52">
+              <div className="absolute left-0 top-full pt-2 w-56">
                 <div className="bg-white border border-slate-200 rounded-md shadow-lg py-1.5">
                   <button
                     type="button"
                     onClick={() => handleDivisionClick('maternelle')}
                     className="w-full text-left px-4 py-2.5 text-sm font-medium text-[#222177] hover:bg-[#FBF9EB] hover:text-[#F36F20] transition-colors cursor-pointer"
                   >
-                    Maternelle (Nursery)
+                    {t.nav.maternelle}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDivisionClick('primary')}
                     className="w-full text-left px-4 py-2.5 text-sm font-medium text-[#222177] hover:bg-[#FBF9EB] hover:text-[#F36F20] transition-colors cursor-pointer"
                   >
-                    Primary (P1–P6)
+                    {t.nav.primary}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDivisionClick('xaveri')}
                     className="w-full text-left px-4 py-2.5 text-sm font-medium text-[#222177] hover:bg-[#FBF9EB] hover:text-[#F36F20] transition-colors cursor-pointer"
                   >
-                    Xaveri Formation
+                    {t.nav.xaveri}
                   </button>
                   <button
                     type="button"
                     onClick={() => scrollToId('campus')}
                     className="w-full text-left px-4 py-2.5 text-sm font-medium text-[#222177] hover:bg-[#FBF9EB] hover:text-[#F36F20] transition-colors cursor-pointer"
                   >
-                    New Classrooms
+                    {t.nav.newClassrooms}
                   </button>
                 </div>
               </div>
@@ -116,32 +119,32 @@ export function Navbar({ onInquireClick, onSelectDivision }: NavbarProps) {
               }
               className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 hover:text-[#F36F20] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F36F20]"
             >
-              <span>Admissions</span>
+              <span>{t.nav.admissions}</span>
               <ChevronDown className="w-3.5 h-3.5" />
             </button>
             {openDropdown === 'admissions' && (
-              <div className="absolute left-0 top-full pt-2 w-52">
+              <div className="absolute left-0 top-full pt-2 w-56">
                 <div className="bg-white border border-slate-200 rounded-md shadow-lg py-1.5">
                   <button
                     type="button"
                     onClick={() => scrollToId('admissions')}
                     className="w-full text-left px-4 py-2.5 text-sm font-medium text-[#222177] hover:bg-[#FBF9EB] hover:text-[#F36F20] transition-colors cursor-pointer"
                   >
-                    Learn More &amp; Steps
+                    {t.nav.learnMoreSteps}
                   </button>
                   <button
                     type="button"
                     onClick={() => scrollToId('admissions-faqs')}
                     className="w-full text-left px-4 py-2.5 text-sm font-medium text-[#222177] hover:bg-[#FBF9EB] hover:text-[#F36F20] transition-colors cursor-pointer"
                   >
-                    Admission FAQs
+                    {t.nav.admissionFaqs}
                   </button>
                   <button
                     type="button"
                     onClick={() => scrollToId('admissions-form')}
                     className="w-full text-left px-4 py-2.5 text-sm font-medium text-[#222177] hover:bg-[#FBF9EB] hover:text-[#F36F20] transition-colors cursor-pointer"
                   >
-                    Schedule a Tour
+                    {t.nav.scheduleTour}
                   </button>
                 </div>
               </div>
@@ -152,14 +155,14 @@ export function Navbar({ onInquireClick, onSelectDivision }: NavbarProps) {
             href="#careers"
             className="whitespace-nowrap shrink-0 py-1 hover:text-[#F36F20] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F36F20]"
           >
-            Careers
+            {t.nav.careers}
           </a>
 
           <a
             href="#contact"
             className="whitespace-nowrap shrink-0 py-1 hover:text-[#F36F20] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F36F20]"
           >
-            Contact
+            {t.nav.contact}
           </a>
         </nav>
 
@@ -170,14 +173,14 @@ export function Navbar({ onInquireClick, onSelectDivision }: NavbarProps) {
             onClick={onInquireClick}
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
           >
-            Inquire
+            {t.nav.inquire}
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? t.nav.menuCloseLabel : t.nav.menuOpenLabel}
             className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#222177] hover:bg-slate-100 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -188,54 +191,57 @@ export function Navbar({ onInquireClick, onSelectDivision }: NavbarProps) {
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1">
+          <div className="pb-3 mb-2 border-b border-slate-100">
+            <LanguageSwitcher variant="light" />
+          </div>
           <button
             type="button"
             onClick={() => scrollToId('who-we-are')}
             className="w-full text-left px-3 py-3 text-base font-semibold text-[#222177] hover:bg-[#FBF9EB] rounded-md transition-colors cursor-pointer"
           >
-            Who We Are
+            {t.nav.whoWeAre}
           </button>
           <button
             type="button"
             onClick={() => handleDivisionClick('maternelle')}
             className="w-full text-left px-3 py-3 text-base font-semibold text-[#222177] hover:bg-[#FBF9EB] rounded-md transition-colors cursor-pointer"
           >
-            Maternelle (Nursery)
+            {t.nav.maternelle}
           </button>
           <button
             type="button"
             onClick={() => handleDivisionClick('primary')}
             className="w-full text-left px-3 py-3 text-base font-semibold text-[#222177] hover:bg-[#FBF9EB] rounded-md transition-colors cursor-pointer"
           >
-            Primary (P1–P6)
+            {t.nav.primary}
           </button>
           <button
             type="button"
             onClick={() => scrollToId('campus')}
             className="w-full text-left px-3 py-3 text-base font-semibold text-[#222177] hover:bg-[#FBF9EB] rounded-md transition-colors cursor-pointer"
           >
-            New Classrooms &amp; Campus
+            {t.nav.newClassrooms}
           </button>
           <button
             type="button"
             onClick={() => scrollToId('admissions')}
             className="w-full text-left px-3 py-3 text-base font-semibold text-[#222177] hover:bg-[#FBF9EB] rounded-md transition-colors cursor-pointer"
           >
-            Admissions
+            {t.nav.admissions}
           </button>
           <button
             type="button"
             onClick={() => scrollToId('careers')}
             className="w-full text-left px-3 py-3 text-base font-semibold text-[#222177] hover:bg-[#FBF9EB] rounded-md transition-colors cursor-pointer"
           >
-            Careers
+            {t.nav.careers}
           </button>
           <button
             type="button"
             onClick={() => scrollToId('contact')}
             className="w-full text-left px-3 py-3 text-base font-semibold text-[#222177] hover:bg-[#FBF9EB] rounded-md transition-colors cursor-pointer"
           >
-            Contact
+            {t.nav.contact}
           </button>
           <div className="pt-2">
             <button
@@ -246,7 +252,7 @@ export function Navbar({ onInquireClick, onSelectDivision }: NavbarProps) {
               }}
               className="w-full px-4 py-3 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors cursor-pointer"
             >
-              Inquire
+              {t.nav.inquire}
             </button>
           </div>
         </div>

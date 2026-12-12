@@ -1,42 +1,39 @@
 import { useState } from 'react';
 import { Check, ChevronDown, ExternalLink } from 'lucide-react';
-import { IMAGES, SCHOOL_INFO, WHY_CHOOSE_CSGD } from '../data/schoolData';
+import { useLanguage } from '../context/LanguageContext';
+import { IMAGES, SCHOOL_INFO } from '../data/schoolData';
 import { ResilientImage } from './ResilientImage';
 
 export function WhoWeAreSection() {
+  const { t } = useLanguage();
   const [welcomeOpen, setWelcomeOpen] = useState(false);
 
   return (
     <section id="who-we-are">
-      {/* 1. Mission Spotlight (Mirrors KICS "Impacting The World for Christ") */}
+      {/* 1. Mission Spotlight */}
       <div className="bg-white py-16 lg:py-20">
         <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6">
-              <p className="text-sm font-semibold text-[#F36F20] mb-2">
-                {SCHOOL_INFO.diocese} · {SCHOOL_INFO.owner}
-              </p>
+              <p className="text-sm font-semibold text-[#F36F20] mb-2">{t.whoWeAre.kicker}</p>
               <h2
                 className="font-display text-3xl sm:text-4xl font-bold text-[#222177] tracking-tight leading-[1.2] mb-5"
                 style={{ textWrap: 'balance' }}
               >
-                Forming Minds &amp; Hearts in Solidarity
+                {t.whoWeAre.heading}
               </h2>
               <p className="text-base text-[#2E2D7E]/90 leading-[1.75] mb-5">
-                Centre Scolaire Georges Defour (CSGD) is a Catholic nursery (maternelle) and
-                primary school located in Nyamirambo Sector, Nyarugenge District, Kigali.
-                Rooted in the educational legacy of Father Georges Defour and owned by the
-                Xaveri Movement in Rwanda, we educate pupils in Maternelle through Primary 6.
+                {t.whoWeAre.introParagraph}
               </p>
               <p className="text-base text-[#2E2D7E]/90 leading-[1.75] mb-7">
-                {SCHOOL_INFO.mission}
+                {t.whoWeAre.missionText}
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#academics"
                   className="inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
                 >
-                  Read More
+                  {t.whoWeAre.readMore}
                 </a>
                 <a
                   href={SCHOOL_INFO.youtubeChannelUrl}
@@ -44,7 +41,7 @@ export function WhoWeAreSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-[#222177] border border-[#222177] hover:bg-[#222177] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
                 >
-                  <span>YouTube ({SCHOOL_INFO.youtubeHandle})</span>
+                  <span>{t.whoWeAre.youtubeBtn}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -64,7 +61,7 @@ export function WhoWeAreSection() {
         </div>
       </div>
 
-      {/* 2. School Direction Welcome Band (Mirrors KICS Leighton Helwig Welcome Section on #FBF9EB) */}
+      {/* 2. School Direction Welcome Band on #FBF9EB */}
       <div className="bg-[#FBF9EB] py-16 lg:py-20 border-y border-amber-900/10">
         <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -78,10 +75,10 @@ export function WhoWeAreSection() {
                 />
               </div>
               <h3 className="font-display text-2xl font-bold text-[#222177]">
-                School Direction
+                {t.whoWeAre.directionTitle}
               </h3>
               <p className="text-sm font-semibold text-[#F36F20] mt-1">
-                Xaveri Movement in Rwanda · CSGD
+                {t.whoWeAre.directionSubtitle}
               </p>
             </div>
 
@@ -93,7 +90,7 @@ export function WhoWeAreSection() {
                 className="w-full flex items-center justify-between gap-4 text-left bg-white border border-slate-200 px-6 py-4 rounded-lg shadow-sm hover:border-[#F36F20] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
               >
                 <span className="font-display text-base sm:text-lg font-bold text-[#222177]">
-                  Click to read the School Direction&apos;s welcome message
+                  {t.whoWeAre.welcomeToggle}
                 </span>
                 <ChevronDown
                   className={`w-5 h-5 text-[#F36F20] shrink-0 transition-transform duration-150 ${
@@ -103,30 +100,16 @@ export function WhoWeAreSection() {
               </button>
 
               <div className="mt-5 text-[#2E2D7E] space-y-4 leading-[1.75] text-base">
-                <p>
-                  Welcome to Centre Scolaire Georges Defour (CSGD) in Nyamirambo, Kigali. As
-                  a Catholic nursery (maternelle) and primary school within the Archdiocese of
-                  Kigali, we consider it a sacred trust to walk alongside families in shaping
-                  young minds and hearts.
-                </p>
+                <p>{t.whoWeAre.welcomeP1}</p>
 
                 {welcomeOpen && (
                   <>
-                    <p>
-                      Inspired by the charism of Father Georges Defour and guided by the Xaveri
-                      Movement in Rwanda, our educators dedicate every school day to nurturing
-                      intellectual curiosity alongside moral integrity, Christian faith,
-                      discipline, respect, and personal responsibility.
-                    </p>
-                    <p>
-                      With the recent blessing of our new classrooms, we continue strengthening
-                      safe, joyful spaces where children learn to excel academically while
-                      growing in solidarity with their classmates and community.
-                    </p>
+                    <p>{t.whoWeAre.welcomeP2}</p>
+                    <p>{t.whoWeAre.welcomeP3}</p>
                     <p className="font-semibold text-[#222177] pt-1">
-                      With gratitude and solidarity,
+                      {t.whoWeAre.welcomeSignOffTitle}
                       <br />
-                      The Direction &amp; Educators of CSGD Nyamirambo
+                      {t.whoWeAre.welcomeSignOffOrg}
                     </p>
                   </>
                 )}
@@ -136,20 +119,18 @@ export function WhoWeAreSection() {
         </div>
       </div>
 
-      {/* 3. Why Choose CSGD? (Mirrors KICS "Why Choose KICS?") */}
+      {/* 3. Why Choose CSGD? */}
       <div className="bg-white py-16 lg:py-20 border-b border-slate-200">
         <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#222177] tracking-tight mb-3">
-              Why Choose CSGD?
+              {t.whoWeAre.whyTitle}
             </h2>
-            <p className="text-base text-[#2E2D7E]/85">
-              Grounded in Catholic faith, academic rigor, and Xaveri solidarity in Nyamirambo.
-            </p>
+            <p className="text-base text-[#2E2D7E]/85">{t.whoWeAre.whySubtitle}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-            {WHY_CHOOSE_CSGD.map((reason) => (
+            {t.whoWeAre.whyItems.map((reason) => (
               <div
                 key={reason}
                 className="flex items-start gap-3.5 p-5 bg-[#FBF9EB]/60 border border-slate-200 rounded-lg"

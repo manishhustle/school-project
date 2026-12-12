@@ -1,8 +1,11 @@
 import { ExternalLink, MapPin, Phone, ShieldCheck, Youtube } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { SCHOOL_INFO } from '../data/schoolData';
 import { WhatsAppIcon } from './WhatsAppButton';
 
 export function ContactMapSection() {
+  const { t } = useLanguage();
+
   return (
     <section id="contact" className="bg-white py-16 lg:py-20">
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
@@ -10,25 +13,24 @@ export function ContactMapSection() {
           {/* Contact & Governance Details */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-sm font-semibold text-[#F36F20] mb-2">
-                Contact Us · Nyamirambo Campus
-              </p>
+              <p className="text-sm font-semibold text-[#F36F20] mb-2">{t.contact.kicker}</p>
               <h2
                 className="font-display text-3xl sm:text-4xl font-bold text-[#222177] tracking-tight leading-[1.18] mb-5"
                 style={{ textWrap: 'balance' }}
               >
-                Find Us in Nyamirambo, Kigali
+                {t.contact.heading}
               </h2>
               <p className="text-base text-[#2E2D7E]/90 leading-relaxed mb-8">
-                Centre Scolaire Georges Defour welcomes parents, parishioners, and visitors to
-                our campus in Nyamirambo Sector, Nyarugenge District.
+                {t.contact.intro}
               </p>
 
               <dl className="space-y-5 border-t border-slate-200 pt-6">
                 <div className="flex items-start gap-3.5">
                   <MapPin className="w-5 h-5 text-[#F36F20] shrink-0 mt-0.5" />
                   <div>
-                    <dt className="text-xs font-semibold text-slate-500">Campus Location</dt>
+                    <dt className="text-xs font-semibold text-slate-500">
+                      {t.contact.labelLocation}
+                    </dt>
                     <dd className="text-sm sm:text-base font-semibold text-[#222177] mt-0.5">
                       {SCHOOL_INFO.location}
                     </dd>
@@ -38,7 +40,9 @@ export function ContactMapSection() {
                 <div className="flex items-start gap-3.5">
                   <Phone className="w-5 h-5 text-[#F36F20] shrink-0 mt-0.5" />
                   <div>
-                    <dt className="text-xs font-semibold text-slate-500">School Telephone</dt>
+                    <dt className="text-xs font-semibold text-slate-500">
+                      {t.contact.labelPhone}
+                    </dt>
                     <dd className="mt-0.5">
                       <a
                         href={SCHOOL_INFO.phoneHref}
@@ -54,7 +58,7 @@ export function ContactMapSection() {
                   <ShieldCheck className="w-5 h-5 text-[#F36F20] shrink-0 mt-0.5" />
                   <div>
                     <dt className="text-xs font-semibold text-slate-500">
-                      Governance &amp; Diocese
+                      {t.contact.labelGovernance}
                     </dt>
                     <dd className="text-sm sm:text-base font-semibold text-[#222177] mt-0.5">
                       {SCHOOL_INFO.owner} · {SCHOOL_INFO.diocese}
@@ -65,7 +69,9 @@ export function ContactMapSection() {
                 <div className="flex items-start gap-3.5">
                   <Youtube className="w-5 h-5 text-[#F36F20] shrink-0 mt-0.5" />
                   <div>
-                    <dt className="text-xs font-semibold text-slate-500">Official YouTube</dt>
+                    <dt className="text-xs font-semibold text-slate-500">
+                      {t.contact.labelYoutube}
+                    </dt>
                     <dd className="mt-0.5">
                       <a
                         href={SCHOOL_INFO.youtubeChannelUrl}
@@ -90,18 +96,18 @@ export function ContactMapSection() {
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
               >
                 <MapPin className="w-4 h-4" />
-                <span>Open in Google Maps</span>
+                <span>{t.contact.mapsBtn}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
 
               <a
-                href={SCHOOL_INFO.whatsappHref}
+                href={t.whatsappGreetingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222177]"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                <span>Chat on WhatsApp</span>
+                <span>{t.contact.whatsappBtn}</span>
               </a>
             </div>
           </div>
@@ -118,7 +124,7 @@ export function ContactMapSection() {
               />
             </div>
             <p className="mt-3 text-xs text-slate-500">
-              Google Maps listing: &ldquo;{SCHOOL_INFO.googleMapsListingName}&rdquo;
+              {t.contact.mapListingPrefix} &ldquo;{SCHOOL_INFO.googleMapsListingName}&rdquo;
             </p>
           </div>
         </div>

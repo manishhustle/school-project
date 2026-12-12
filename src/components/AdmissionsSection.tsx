@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, ChevronDown } from 'lucide-react';
-import { ADMISSIONS_FAQS, ADMISSIONS_STEPS, SCHOOL_INFO } from '../data/schoolData';
+import { useLanguage } from '../context/LanguageContext';
+import { SCHOOL_INFO } from '../data/schoolData';
 import { WhatsAppIcon } from './WhatsAppButton';
 
 interface AdmissionsSectionProps {
@@ -21,11 +22,12 @@ interface InquiryRecord {
 const STORAGE_KEY = 'csgd_admissions_inquiry_v1';
 
 export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProps) {
+  const { t, language } = useLanguage();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [parentName, setParentName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [division, setDivision] = useState('Maternelle (Nursery N1–N3)');
+  const [division, setDivision] = useState(t.admissions.interestOptions[0]);
   const [pupilAge, setPupilAge] = useState('');
   const [message, setMessage] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -39,14 +41,20 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
   });
 
   useEffect(() => {
+    setDivision(t.admissions.interestOptions[0]);
+  }, [language, t.admissions.interestOptions]);
+
+  useEffect(() => {
     if (preselectedDivision) {
       if (preselectedDivision.toLowerCase().includes('maternelle')) {
-        setDivision('Maternelle (Nursery N1–N3)');
+        setDivision(t.admissions.interestOptions[0]);
       } else if (preselectedDivision.toLowerCase().includes('primary')) {
-        setDivision('Primary School (P1–P6)');
+        setDivision(t.admissions.interestOptions[1]);
+      } else if (preselectedDivision.toLowerCase().includes('tour')) {
+        setDivision(t.admissions.interestOptions[2]);
       }
     }
-  }, [preselectedDivision]);
+  }, [preselectedDivision, t.admissions.interestOptions]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -57,29 +65,30 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
     const trimmedEmail = email.trim();
 
     if (trimmedName.length < 2) {
-      setErrorMsg('Please enter your full name.');
+      setErrorMsg(t.admissions.errName);
       return;
     }
 
     const phoneDigits = trimmedPhone.replace(/\D/g, '');
     if (phoneDigits.length < 8) {
-      setErrorMsg('Please enter a valid phone number (e.g. +250 783 345 544).');
+      setErrorMsg(t.admissions.errPhone);
       return;
     }
 
     if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setErrorMsg('Please enter a valid email address or leave the email field blank.');
+      setErrorMsg(t.admissions.errEmail);
       return;
     }
 
+    const locale = language === 'fr' ? 'fr-RW' : 'en-RW';
     const record: InquiryRecord = {
       parentName: trimmedName,
       phone: trimmedPhone,
       email: trimmedEmail,
       division,
-      pupilAge: pupilAge.trim() || 'Not specified',
+      pupilAge: pupilAge.trim() || '—',
       message: message.trim(),
-      submittedAt: new Date().toLocaleDateString('en-RW', {
+      submittedAt: new Date().toLocaleDateString(locale, {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -118,24 +127,19 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
     >
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-10">
-          <p className="text-sm font-semibold text-[#F36F20] mb-2">
-            Admissions · Nursery &amp; Primary Enrollment
-          </p>
+          <p className="text-sm font-semibold text-[#F36F20] mb-2">{t.admissions.kicker}</p>
           <h2
             className="font-display text-3xl sm:text-4xl font-bold text-[#222177] tracking-tight leading-[1.18] mb-4"
             style={{ textWrap: 'balance' }}
           >
-            Admissions &amp; Campus Tour
+            {t.admissions.heading}
           </h2>
-          <p className="text-base text-[#2E2D7E]/90 leading-relaxed">
-            Our walking campus tour is for families who wish to explore our classrooms and meet
-            our team. Children are warmly welcome.
-          </p>
+          <p className="text-base text-[#2E2D7E]/90 leading-relaxed">{t.admissions.intro}</p>
         </div>
 
         {/* 3-Step Admissions Pathway */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-          {ADMISSIONS_STEPS.map((item) => (
+          {t.admissions.steps.map((item) => (
             <div
               key={item.step}
               className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col justify-between shadow-[0_6px_18px_rgba(34,33,119,0.04)]"
@@ -160,10 +164,10 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
           {/* Admissions FAQs */}
           <div id="admissions-faqs" className="lg:col-span-5">
             <h3 className="font-display text-2xl font-bold text-[#222177] mb-5">
-              Admission FAQs
+              {t.admissions.faqsHeading}
             </h3>
             <div className="divide-y divide-slate-200 border border-slate-200 bg-white rounded-lg px-5">
-              {ADMISSIONS_FAQS.map((faq, index) => {
+              {t.admissions.faqs.map((faq, index) => {
                 const isOpen = openFaqIndex === index;
                 return (
                   <div key={faq.question} className="py-4">
@@ -191,25 +195,25 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
             </div>
 
             <div className="mt-6 p-5 bg-white border border-slate-200 rounded-lg">
-              <p className="text-sm font-bold text-[#222177]">Need Immediate Assistance?</p>
+              <p className="text-sm font-bold text-[#222177]">{t.admissions.assistanceTitle}</p>
               <p className="text-sm text-[#2E2D7E]/85 mt-1 mb-4">
-                Call our school secretariat directly at{' '}
+                {t.admissions.assistancePrefix}{' '}
                 <a
                   href={SCHOOL_INFO.phoneHref}
                   className="font-bold text-[#222177] underline decoration-[#F36F20] underline-offset-4 tabular-nums"
                 >
                   {SCHOOL_INFO.phoneDisplay}
                 </a>{' '}
-                or chat with us on WhatsApp.
+                {t.admissions.assistanceMiddle}
               </p>
               <a
-                href={SCHOOL_INFO.whatsappHref}
+                href={t.whatsappGreetingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222177]"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                <span>Message on WhatsApp</span>
+                <span>{t.admissions.whatsappBtn}</span>
               </a>
             </div>
           </div>
@@ -220,11 +224,9 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
             className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-[0_10px_25px_rgba(0,0,0,0.05)]"
           >
             <h3 className="font-display text-2xl font-bold text-[#222177] mb-2">
-              Schedule a Campus Tour &amp; Inquire
+              {t.admissions.formTitle}
             </h3>
-            <p className="text-sm text-[#2E2D7E]/80 mb-6">
-              Submit your family&apos;s details below or message our office on WhatsApp.
-            </p>
+            <p className="text-sm text-[#2E2D7E]/80 mb-6">{t.admissions.formSubtitle}</p>
 
             {submittedRecord ? (
               <div className="bg-[#FBF9EB] border border-amber-900/15 rounded-lg p-6">
@@ -232,51 +234,52 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                   <CheckCircle2 className="w-6 h-6 text-[#15803D] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-display text-lg font-bold text-[#222177]">
-                      Inquiry Recorded · Reference {submittedRecord.referenceCode}
+                      {t.admissions.recordedTitle} {submittedRecord.referenceCode}
                     </p>
                     <p className="text-sm text-[#2E2D7E]/90 mt-1">
-                      Thank you, {submittedRecord.parentName}. Your request for{' '}
+                      {t.admissions.recordedBodyBefore} {submittedRecord.parentName}.{' '}
+                      {t.admissions.recordedBodyMiddle}{' '}
                       <strong className="font-bold text-[#222177]">
                         {submittedRecord.division}
                       </strong>{' '}
-                      was saved on {submittedRecord.submittedAt}.
+                      ({submittedRecord.submittedAt}).
                     </p>
                   </div>
                 </div>
 
                 <div className="border-t border-amber-900/10 pt-4 text-sm text-[#2E2D7E]/90 space-y-2">
                   <p>
-                    Phone Contact:{' '}
+                    {t.admissions.recordedPhoneLabel}{' '}
                     <span className="font-semibold tabular-nums">{submittedRecord.phone}</span>
                   </p>
                   <p>
-                    For immediate confirmation, call{' '}
+                    {t.admissions.recordedConfirmBefore}{' '}
                     <a
                       href={SCHOOL_INFO.phoneHref}
                       className="font-bold text-[#222177] underline tabular-nums"
                     >
                       {SCHOOL_INFO.phoneDisplay}
                     </a>{' '}
-                    or message us directly on WhatsApp.
+                    {t.admissions.recordedConfirmAfter}
                   </p>
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <a
-                    href={SCHOOL_INFO.whatsappHref}
+                    href={t.whatsappGreetingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-full transition-colors"
                   >
                     <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                    <span>Continue on WhatsApp</span>
+                    <span>{t.admissions.continueWhatsapp}</span>
                   </a>
                   <button
                     type="button"
                     onClick={handleNewInquiry}
                     className="px-5 py-2.5 text-sm font-bold text-[#273171] border border-[#273171] hover:bg-[#273171] hover:text-white rounded-full transition-colors cursor-pointer"
                   >
-                    Submit Another Inquiry
+                    {t.admissions.submitAnother}
                   </button>
                 </div>
               </div>
@@ -297,7 +300,7 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                       htmlFor="parent-name"
                       className="block text-sm font-bold text-[#222177] mb-1.5"
                     >
-                      Full Name *
+                      {t.admissions.labelFullName}
                     </label>
                     <input
                       id="parent-name"
@@ -305,7 +308,7 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                       required
                       value={parentName}
                       onChange={(e) => setParentName(e.target.value)}
-                      placeholder="e.g. Jean Claude Habimana"
+                      placeholder={t.admissions.placeholderFullName}
                       className="w-full px-3.5 py-2.5 text-sm text-[#222177] bg-white border border-slate-300 rounded-md focus:outline-none focus:border-[#222177] focus:ring-1 focus:ring-[#222177]"
                     />
                   </div>
@@ -315,7 +318,7 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                       htmlFor="parent-phone"
                       className="block text-sm font-bold text-[#222177] mb-1.5"
                     >
-                      Phone Number *
+                      {t.admissions.labelPhone}
                     </label>
                     <input
                       id="parent-phone"
@@ -335,7 +338,7 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                       htmlFor="division-select"
                       className="block text-sm font-bold text-[#222177] mb-1.5"
                     >
-                      Your Interest *
+                      {t.admissions.labelInterest}
                     </label>
                     <select
                       id="division-select"
@@ -343,11 +346,11 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                       onChange={(e) => setDivision(e.target.value)}
                       className="w-full px-3.5 py-2.5 text-sm text-[#222177] bg-white border border-slate-300 rounded-md focus:outline-none focus:border-[#222177] focus:ring-1 focus:ring-[#222177]"
                     >
-                      <option value="Maternelle (Nursery N1–N3)">
-                        Maternelle (Nursery N1–N3)
-                      </option>
-                      <option value="Primary School (P1–P6)">Primary School (P1–P6)</option>
-                      <option value="Campus Walking Tour">Campus Walking Tour</option>
+                      {t.admissions.interestOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -356,14 +359,14 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                       htmlFor="pupil-age"
                       className="block text-sm font-bold text-[#222177] mb-1.5"
                     >
-                      Pupil Age / Grade
+                      {t.admissions.labelAgeGrade}
                     </label>
                     <input
                       id="pupil-age"
                       type="text"
                       value={pupilAge}
                       onChange={(e) => setPupilAge(e.target.value)}
-                      placeholder="e.g. 4 yrs / P2"
+                      placeholder={t.admissions.placeholderAgeGrade}
                       className="w-full px-3.5 py-2.5 text-sm text-[#222177] bg-white border border-slate-300 rounded-md focus:outline-none focus:border-[#222177] focus:ring-1 focus:ring-[#222177]"
                     />
                   </div>
@@ -373,7 +376,7 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                       htmlFor="parent-email"
                       className="block text-sm font-bold text-[#222177] mb-1.5"
                     >
-                      Email Address
+                      {t.admissions.labelEmail}
                     </label>
                     <input
                       id="parent-email"
@@ -391,14 +394,14 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                     htmlFor="inquiry-message"
                     className="block text-sm font-bold text-[#222177] mb-1.5"
                   >
-                    Message or Preferred Visit Date
+                    {t.admissions.labelMessage}
                   </label>
                   <textarea
                     id="inquiry-message"
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share your child's current level or when you would like to visit our Nyamirambo campus..."
+                    placeholder={t.admissions.placeholderMessage}
                     className="w-full px-3.5 py-2.5 text-sm text-[#222177] bg-white border border-slate-300 rounded-md focus:outline-none focus:border-[#222177] focus:ring-1 focus:ring-[#222177]"
                   />
                 </div>
@@ -408,10 +411,11 @@ export function AdmissionsSection({ preselectedDivision }: AdmissionsSectionProp
                     type="submit"
                     className="px-7 py-3 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
                   >
-                    Send Message
+                    {t.admissions.submitBtn}
                   </button>
                   <p className="text-xs text-slate-500">
-                    Office line: <span className="tabular-nums">{SCHOOL_INFO.phoneDisplay}</span>
+                    {t.admissions.officeLineLabel}{' '}
+                    <span className="tabular-nums">{SCHOOL_INFO.phoneDisplay}</span>
                   </p>
                 </div>
               </form>

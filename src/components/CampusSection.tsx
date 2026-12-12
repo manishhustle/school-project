@@ -1,4 +1,5 @@
 import { ExternalLink, Play, Youtube } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { IMAGES, SCHOOL_INFO } from '../data/schoolData';
 import { ResilientImage } from './ResilientImage';
 
@@ -8,31 +9,23 @@ interface CampusSectionProps {
 }
 
 export function CampusSection({ isPlayingVideo, onPlayVideo }: CampusSectionProps) {
+  const { t } = useLanguage();
+
   return (
     <section id="campus" className="bg-white py-16 lg:py-20 border-b border-slate-200">
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Narrative */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold text-[#F36F20] mb-2">
-              Campus Development · Nyamirambo, Kigali
-            </p>
+            <p className="text-sm font-semibold text-[#F36F20] mb-2">{t.campus.kicker}</p>
             <h2
               className="font-display text-3xl sm:text-4xl font-bold text-[#222177] tracking-tight leading-[1.18] mb-5"
               style={{ textWrap: 'balance' }}
             >
-              Newly Blessed Classrooms Built for Growing Learners
+              {t.campus.heading}
             </h2>
-            <p className="text-base text-[#2E2D7E]/90 leading-relaxed mb-5">
-              With the support of the Catholic Archdiocese of Kigali, the Xaveri Movement in
-              Rwanda, and our parent community, Centre Scolaire Georges Defour recently
-              celebrated the blessing and opening of new modern classrooms.
-            </p>
-            <p className="text-base text-[#2E2D7E]/90 leading-relaxed mb-8">
-              Spacious, sunlit, and designed for focused primary and nursery instruction, these
-              new facilities strengthen our commitment to safe, dignified learning spaces in
-              Nyarugenge District.
-            </p>
+            <p className="text-base text-[#2E2D7E]/90 leading-relaxed mb-5">{t.campus.p1}</p>
+            <p className="text-base text-[#2E2D7E]/90 leading-relaxed mb-8">{t.campus.p2}</p>
 
             <div className="flex flex-wrap items-center gap-3.5">
               {!isPlayingVideo && (
@@ -42,7 +35,7 @@ export function CampusSection({ isPlayingVideo, onPlayVideo }: CampusSectionProp
                   className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
                 >
                   <Play className="w-4 h-4 fill-current" />
-                  <span>Play Blessing Video</span>
+                  <span>{t.campus.playBtn}</span>
                 </button>
               )}
 
@@ -53,13 +46,13 @@ export function CampusSection({ isPlayingVideo, onPlayVideo }: CampusSectionProp
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-[#273171] border border-[#273171] hover:bg-[#273171] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
               >
                 <Youtube className="w-4 h-4 text-[#F36F20]" />
-                <span>Watch on YouTube</span>
+                <span>{t.campus.watchYoutubeBtn}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
 
-          {/* Right Media Frame: Click-to-Play YouTube Video or Classroom Architectural View */}
+          {/* Right Media Frame */}
           <div className="lg:col-span-7">
             <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-slate-200 bg-[#222177] shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
               {isPlayingVideo ? (
@@ -74,7 +67,7 @@ export function CampusSection({ isPlayingVideo, onPlayVideo }: CampusSectionProp
                 <button
                   type="button"
                   onClick={onPlayVideo}
-                  aria-label="Play video of new classrooms blessed at Centre Scolaire Georges Defour"
+                  aria-label={t.campus.playBtn}
                   className="group relative w-full h-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
                 >
                   <ResilientImage
@@ -94,24 +87,24 @@ export function CampusSection({ isPlayingVideo, onPlayVideo }: CampusSectionProp
                   </div>
                   <div className="absolute bottom-5 left-6 right-6 text-white">
                     <p className="text-xs font-medium text-[#F7985F] mb-1">
-                      Official Campus Video · {SCHOOL_INFO.youtubeHandle}
+                      {t.campus.videoKicker}
                     </p>
                     <p className="font-display text-lg sm:text-xl font-bold">
-                      Blessing &amp; Dedication of New Classrooms at CSGD
+                      {t.campus.videoCaption}
                     </p>
                   </div>
                 </button>
               )}
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-              <span>Nyamirambo Campus Expansion · Archdiocese of Kigali</span>
+              <span>{t.campus.videoLocationNote}</span>
               <a
                 href={SCHOOL_INFO.youtubeChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-[#222177] hover:text-[#F36F20]"
               >
-                Subscribe to {SCHOOL_INFO.youtubeHandle}
+                {t.campus.subscribeNote}
               </a>
             </div>
           </div>

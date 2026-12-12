@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { DIVISION_TABS, type DivisionTab } from '../data/schoolData';
 import { ResilientImage } from './ResilientImage';
 
@@ -13,22 +14,31 @@ export function AcademicsSection({
   onTabChange,
   onSelectDivisionForInquiry,
 }: AcademicsSectionProps) {
+  const { t } = useLanguage();
+
+  const translatedTabs = t.academics.tabs.map((tab) => {
+    const mediaMeta = DIVISION_TABS.find((d) => d.id === tab.id) ?? DIVISION_TABS[0];
+    return {
+      ...tab,
+      image: mediaMeta.image,
+      imageAlt: mediaMeta.imageAlt,
+    };
+  });
+
   const activeDivision =
-    DIVISION_TABS.find((tab) => tab.id === activeTabId) ?? DIVISION_TABS[0];
+    translatedTabs.find((tab) => tab.id === activeTabId) ?? translatedTabs[0];
 
   return (
     <section id="academics" className="bg-[#FBF9EB] py-16 lg:py-20 border-b border-amber-900/10">
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#F36F20] mb-2">
-              Our Schools · Maternelle &amp; Primary
-            </p>
+            <p className="text-sm font-semibold text-[#F36F20] mb-2">{t.academics.kicker}</p>
             <h2
               className="font-display text-3xl sm:text-4xl font-bold text-[#222177] tracking-tight leading-[1.18]"
               style={{ textWrap: 'balance' }}
             >
-              Programs Built for Every Stage
+              {t.academics.heading}
             </h2>
           </div>
 
@@ -38,7 +48,7 @@ export function AcademicsSection({
             aria-label="School Academic Divisions"
             className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 bg-white border border-slate-200 rounded-lg self-start lg:self-auto"
           >
-            {DIVISION_TABS.map((tab) => {
+            {translatedTabs.map((tab) => {
               const isActive = tab.id === activeTabId;
               return (
                 <button
@@ -62,7 +72,7 @@ export function AcademicsSection({
 
         {/* 3-Card Divisional Visual Selector */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          {DIVISION_TABS.map((tab) => {
+          {translatedTabs.map((tab) => {
             const isSelected = tab.id === activeTabId;
             return (
               <button
@@ -150,10 +160,12 @@ export function AcademicsSection({
               </p>
               <button
                 type="button"
-                onClick={() => onSelectDivisionForInquiry(activeDivision.label)}
+                onClick={() => onSelectDivisionForInquiry(activeDivision.id)}
                 className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
               >
-                <span>Inquire for {activeDivision.label.split(' ')[0]}</span>
+                <span>
+                  {t.academics.inquirePrefix} {activeDivision.label.split(' ')[0]}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

@@ -1,11 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, ChevronDown } from 'lucide-react';
-import {
-  CAREER_OPENINGS,
-  HIRING_PROCESS_STEPS,
-  SCHOOL_INFO,
-  type CareerOpening,
-} from '../data/schoolData';
+import { useLanguage } from '../context/LanguageContext';
 import { WhatsAppIcon } from './WhatsAppButton';
 
 interface CareerApplicationRecord {
@@ -21,8 +16,9 @@ interface CareerApplicationRecord {
 const CAREER_STORAGE_KEY = 'csgd_career_application_v1';
 
 export function CareersSection() {
-  const [expandedJobId, setExpandedJobId] = useState<string>(CAREER_OPENINGS[0].id);
-  const [selectedJob, setSelectedJob] = useState<CareerOpening | null>(null);
+  const { t, language } = useLanguage();
+  const [expandedJobId, setExpandedJobId] = useState<string>(t.careers.openings[0].id);
+  const [selectedJobId, setSelectedJobId] = useState<string>(t.careers.openings[0].id);
   const [applicantName, setApplicantName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -38,8 +34,8 @@ export function CareersSection() {
       }
     });
 
-  const handleApplyClick = (job: CareerOpening) => {
-    setSelectedJob(job);
+  const handleApplyClick = (jobId: string) => {
+    setSelectedJobId(jobId);
     setSubmittedApplication(null);
     setErrorMsg('');
     const formEl = document.getElementById('careers-apply-form');
@@ -57,28 +53,31 @@ export function CareersSection() {
     const trimmedEmail = email.trim();
 
     if (trimmedName.length < 2) {
-      setErrorMsg('Please enter your full name.');
+      setErrorMsg(t.careers.errName);
       return;
     }
 
     const phoneDigits = trimmedPhone.replace(/\D/g, '');
     if (phoneDigits.length < 8) {
-      setErrorMsg('Please enter a valid phone number.');
+      setErrorMsg(t.careers.errPhone);
       return;
     }
 
     if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setErrorMsg('Please enter a valid email address or leave it blank.');
+      setErrorMsg(t.careers.errEmail);
       return;
     }
+
+    const matchedJob = t.careers.openings.find((j) => j.id === selectedJobId);
+    const locale = language === 'fr' ? 'fr-RW' : 'en-RW';
 
     const record: CareerApplicationRecord = {
       applicantName: trimmedName,
       phone: trimmedPhone,
       email: trimmedEmail,
-      roleTitle: selectedJob ? selectedJob.title : 'General Educator / Staff Inquiry',
+      roleTitle: matchedJob ? matchedJob.title : t.careers.generalOption,
       qualificationsSummary: qualificationsSummary.trim(),
-      submittedAt: new Date().toLocaleDateString('en-RW', {
+      submittedAt: new Date().toLocaleDateString(locale, {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -112,39 +111,34 @@ export function CareersSection() {
   return (
     <section id="careers" className="bg-white py-16 lg:py-20 border-b border-slate-200">
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
-        {/* KICS-Style Careers Header ("Come Join Us") */}
+        {/* KICS-Style Careers Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#F36F20] mb-2">
-              Careers at CSGD · {SCHOOL_INFO.owner}
-            </p>
+            <p className="text-sm font-semibold text-[#F36F20] mb-2">{t.careers.kicker}</p>
             <h2
               className="font-display text-3xl sm:text-4xl font-bold text-[#222177] tracking-tight leading-[1.18] mb-3"
               style={{ textWrap: 'balance' }}
             >
-              Come Join Us
+              {t.careers.heading}
             </h2>
-            <p className="text-base text-[#2E2D7E]/90 leading-relaxed">
-              Interested and qualified Catholic educators and staff are invited to apply for
-              service at Centre Scolaire Georges Defour in Nyamirambo, Kigali.
-            </p>
+            <p className="text-base text-[#2E2D7E]/90 leading-relaxed">{t.careers.intro}</p>
           </div>
 
           <a
             href="#who-we-are"
             className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-[#273171] border border-[#273171] hover:bg-[#273171] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
           >
-            Learn About The CSGD Difference
+            {t.careers.differenceBtn}
           </a>
         </div>
 
         {/* Hiring Process Outline */}
         <div className="mb-12">
           <h3 className="font-display text-xl font-bold text-[#222177] mb-5">
-            Hiring Process Outline
+            {t.careers.hiringTitle}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {HIRING_PROCESS_STEPS.map((item) => (
+            {t.careers.hiringSteps.map((item) => (
               <div
                 key={item.step}
                 className="bg-[#FBF9EB] border border-amber-900/10 rounded-lg p-6"
@@ -167,11 +161,11 @@ export function CareersSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7">
             <h3 className="font-display text-2xl font-bold text-[#222177] mb-5">
-              Current Job Opportunities
+              {t.careers.openingsTitle}
             </h3>
 
             <div className="space-y-4">
-              {CAREER_OPENINGS.map((job) => {
+              {t.careers.openings.map((job) => {
                 const isExpanded = expandedJobId === job.id;
                 return (
                   <div
@@ -202,13 +196,15 @@ export function CareersSection() {
                     {isExpanded && (
                       <div className="px-6 pb-6 pt-2 border-t border-slate-100 space-y-4 text-sm text-[#2E2D7E]/90">
                         <p>
-                          <strong className="font-bold text-[#222177]">Reports to:</strong>{' '}
+                          <strong className="font-bold text-[#222177]">
+                            {t.careers.reportsToLabel}
+                          </strong>{' '}
                           {job.reportsTo}
                         </p>
 
                         <div>
                           <p className="font-bold text-[#222177] mb-1.5">
-                            Required Qualifications:
+                            {t.careers.qualificationsLabel}
                           </p>
                           <ul className="list-disc pl-5 space-y-1">
                             {job.qualifications.map((item) => (
@@ -219,7 +215,7 @@ export function CareersSection() {
 
                         <div>
                           <p className="font-bold text-[#222177] mb-1.5">
-                            Professional Characteristics:
+                            {t.careers.characteristicsLabel}
                           </p>
                           <ul className="list-disc pl-5 space-y-1">
                             {job.characteristics.map((item) => (
@@ -230,7 +226,7 @@ export function CareersSection() {
 
                         <div>
                           <p className="font-bold text-[#222177] mb-1.5">
-                            Role Responsibilities:
+                            {t.careers.responsibilitiesLabel}
                           </p>
                           <ul className="list-disc pl-5 space-y-1">
                             {job.responsibilities.map((item) => (
@@ -242,10 +238,10 @@ export function CareersSection() {
                         <div className="pt-2">
                           <button
                             type="button"
-                            onClick={() => handleApplyClick(job)}
+                            onClick={() => handleApplyClick(job.id)}
                             className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
                           >
-                            Click to Apply
+                            {t.careers.applyBtn}
                           </button>
                         </div>
                       </div>
@@ -262,12 +258,9 @@ export function CareersSection() {
             className="lg:col-span-5 bg-[#FBF9EB] border border-amber-900/15 rounded-lg p-6 sm:p-8"
           >
             <h3 className="font-display text-2xl font-bold text-[#222177] mb-2">
-              Submit Your Application
+              {t.careers.formTitle}
             </h3>
-            <p className="text-sm text-[#2E2D7E]/85 mb-6">
-              Apply for an open role or share your teaching credentials with CSGD School
-              Direction.
-            </p>
+            <p className="text-sm text-[#2E2D7E]/85 mb-6">{t.careers.formSubtitle}</p>
 
             {submittedApplication ? (
               <div className="bg-white border border-slate-200 rounded-lg p-5">
@@ -275,37 +268,35 @@ export function CareersSection() {
                   <CheckCircle2 className="w-6 h-6 text-[#15803D] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-display text-base font-bold text-[#222177]">
-                      Application Recorded · {submittedApplication.referenceCode}
+                      {t.careers.recordedTitle} {submittedApplication.referenceCode}
                     </p>
                     <p className="text-sm text-[#2E2D7E]/90 mt-1">
-                      Thank you, {submittedApplication.applicantName}. Your application for{' '}
+                      {t.careers.recordedBodyBefore} {submittedApplication.applicantName}.{' '}
+                      {t.careers.recordedBodyMiddle}{' '}
                       <strong className="font-bold text-[#222177]">
                         {submittedApplication.roleTitle}
                       </strong>{' '}
-                      was saved on {submittedApplication.submittedAt}.
+                      ({submittedApplication.submittedAt}).
                     </p>
                   </div>
                 </div>
-                <p className="text-xs text-slate-600 mb-4">
-                  You may also send your CV directly to the CSGD secretariat via WhatsApp or
-                  deliver hard copies in Nyamirambo.
-                </p>
+                <p className="text-xs text-slate-600 mb-4">{t.careers.recordedNote}</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href={SCHOOL_INFO.whatsappHref}
+                    href={t.whatsappGreetingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-full transition-colors"
                   >
                     <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                    <span>Send CV via WhatsApp</span>
+                    <span>{t.careers.sendCvWhatsapp}</span>
                   </a>
                   <button
                     type="button"
                     onClick={handleResetApplication}
                     className="px-4 py-2 text-xs font-bold text-[#273171] border border-[#273171] hover:bg-[#273171] hover:text-white rounded-full transition-colors cursor-pointer"
                   >
-                    Apply for Another Role
+                    {t.careers.applyAnotherBtn}
                   </button>
                 </div>
               </div>
@@ -325,23 +316,20 @@ export function CareersSection() {
                     htmlFor="career-role"
                     className="block text-sm font-bold text-[#222177] mb-1.5"
                   >
-                    Position *
+                    {t.careers.labelPosition}
                   </label>
                   <select
                     id="career-role"
-                    value={selectedJob ? selectedJob.id : 'general'}
-                    onChange={(e) => {
-                      const found = CAREER_OPENINGS.find((j) => j.id === e.target.value) ?? null;
-                      setSelectedJob(found);
-                    }}
+                    value={selectedJobId}
+                    onChange={(e) => setSelectedJobId(e.target.value)}
                     className="w-full px-3.5 py-2.5 text-sm text-[#222177] bg-white border border-slate-300 rounded-md focus:outline-none focus:border-[#222177]"
                   >
-                    {CAREER_OPENINGS.map((job) => (
+                    {t.careers.openings.map((job) => (
                       <option key={job.id} value={job.id}>
                         {job.title}
                       </option>
                     ))}
-                    <option value="general">General Educator / Support Staff</option>
+                    <option value="general">{t.careers.generalOption}</option>
                   </select>
                 </div>
 
@@ -350,7 +338,7 @@ export function CareersSection() {
                     htmlFor="applicant-name"
                     className="block text-sm font-bold text-[#222177] mb-1.5"
                   >
-                    Full Name *
+                    {t.careers.labelFullName}
                   </label>
                   <input
                     id="applicant-name"
@@ -369,7 +357,7 @@ export function CareersSection() {
                       htmlFor="applicant-phone"
                       className="block text-sm font-bold text-[#222177] mb-1.5"
                     >
-                      Phone Number *
+                      {t.careers.labelPhone}
                     </label>
                     <input
                       id="applicant-phone"
@@ -386,7 +374,7 @@ export function CareersSection() {
                       htmlFor="applicant-email"
                       className="block text-sm font-bold text-[#222177] mb-1.5"
                     >
-                      Email Address
+                      {t.careers.labelEmail}
                     </label>
                     <input
                       id="applicant-email"
@@ -404,14 +392,14 @@ export function CareersSection() {
                     htmlFor="applicant-qualifications"
                     className="block text-sm font-bold text-[#222177] mb-1.5"
                   >
-                    Qualifications &amp; Experience
+                    {t.careers.labelQualifications}
                   </label>
                   <textarea
                     id="applicant-qualifications"
                     rows={3}
                     value={qualificationsSummary}
                     onChange={(e) => setQualificationsSummary(e.target.value)}
-                    placeholder="Briefly list your teaching certificate/degree, languages, and years of primary or nursery experience..."
+                    placeholder={t.careers.placeholderQualifications}
                     className="w-full px-3.5 py-2.5 text-sm text-[#222177] bg-white border border-slate-300 rounded-md focus:outline-none focus:border-[#222177]"
                   />
                 </div>
@@ -421,16 +409,16 @@ export function CareersSection() {
                     type="submit"
                     className="px-6 py-2.5 text-sm font-bold text-white bg-[#222177] hover:bg-[#F36F20] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36F20]"
                   >
-                    Submit Application
+                    {t.careers.submitBtn}
                   </button>
                   <a
-                    href={SCHOOL_INFO.whatsappHref}
+                    href={t.whatsappGreetingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-bold text-[#15803D] border border-[#15803D] hover:bg-[#15803D] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0"
                   >
                     <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                    <span>WhatsApp HR</span>
+                    <span>{t.careers.whatsappHrBtn}</span>
                   </a>
                 </div>
               </form>
