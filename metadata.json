@@ -1,0 +1,6 @@
+{
+  "name": "Centre Scolaire Georges Defour (CSGD)",
+  "description": "Catholic nursery (maternelle) and primary school in Nyamirambo, Kigali, Rwanda, owned by the Xaveri Movement in Rwanda under the Archdiocese of Kigali.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
